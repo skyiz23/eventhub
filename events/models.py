@@ -2,6 +2,8 @@ from django.conf import settings
 from django.core.validators import MinValueValidator
 from django.db import models
 
+from .managers import EventQuerySet
+
 
 class Category(models.Model):
     name = models.CharField(max_length=100, unique=True)
@@ -33,6 +35,8 @@ class Event(models.Model):
     max_capacity = models.PositiveIntegerField(validators=[MinValueValidator(1)])
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
+
+    objects = EventQuerySet.as_manager()
 
     class Meta:
         ordering = ['start_date', 'id']

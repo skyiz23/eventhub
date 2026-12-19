@@ -24,7 +24,9 @@ class EventViewSet(viewsets.ModelViewSet):
 
     def get_queryset(self):
         if self.action == 'list':
-            return self.apply_filters(Event.objects.active().with_attendee_count())
+            # Counting drops the default ordering, and pagination needs a fixed order
+            events = Event.objects.active().with_attendee_count().order_by('start_date', 'id')
+            return self.apply_filters(events)
         # Organizers can still open and edit their own inactive events
         visible = Q(is_active=True)
         if self.request.user.is_authenticated:
